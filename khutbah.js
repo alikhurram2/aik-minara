@@ -6,6 +6,12 @@
  */
 const KHUTBAH_LIST = [
   {
+    date: "2026-12-04",
+    speaker: "Shaykh Jawad Musa",
+    file: "khutbah/2026-12-04-jawad-musa.mp3",
+    duration: "33:24"
+  },
+  {
     date: "2026-11-27",
     speaker: "Shaykh Dr. Faiz ul Abrar",
     file: "khutbah/2026-11-27-faiz-ul-abrar.mp3",
