@@ -44,6 +44,21 @@
 
     <!-- Vertical Timings List -->
     <main class="prayers-list tab-panel" id="panel-timings" role="tabpanel" aria-labelledby="tab-timings">
+      <!-- Compact Daily Ayah / Hadith -->
+      <section class="daily-wisdom" aria-label="Daily Ayah or Hadith">
+        <div class="wisdom-header">
+          <div class="wisdom-meta">
+            <span class="wisdom-badge is-ayah" id="wisdomBadge">Daily Ayah</span>
+            <span class="wisdom-ref" id="wisdomRef">--</span>
+          </div>
+          <button type="button" class="wisdom-next-btn" id="wisdomNextBtn" title="Read another" aria-label="Show next Ayah or Hadith">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          </button>
+        </div>
+        <p class="wisdom-arabic" id="wisdomArabic" dir="rtl" lang="ar">--</p>
+        <p class="wisdom-english" id="wisdomEnglish">--</p>
+      </section>
+
       <div class="prayers-list-inner" id="prayersList">
       <!-- 6 Prayer cards populated dynamically by app.js -->
       </div>
@@ -122,6 +137,7 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="daily-wisdom.js"></script>
   <script src="khutbah.js"></script>
   <script src="khutbah-ui.js"></script>
   <script src="tabs.js"></script>

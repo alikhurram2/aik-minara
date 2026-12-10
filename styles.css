@@ -139,6 +139,95 @@ body {
   font-weight: 500;
 }
 
+/* Daily Ayah / Hadith Compact Card */
+.daily-wisdom {
+  background: linear-gradient(135deg, rgba(8, 34, 26, 0.85) 0%, rgba(5, 24, 18, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 4px;
+}
+
+.wisdom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wisdom-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wisdom-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.wisdom-badge.is-ayah {
+  color: var(--gold-primary);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.wisdom-badge.is-hadith {
+  color: var(--text-secondary);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.wisdom-ref {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.wisdom-next-btn {
+  background: rgba(6, 35, 26, 0.7);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.wisdom-next-btn:hover {
+  color: var(--gold-primary);
+  border-color: rgba(245, 158, 11, 0.45);
+  transform: rotate(35deg);
+}
+
+.wisdom-arabic {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.32rem;
+  line-height: 1.65;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.wisdom-english {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 /* Vertical Prayers List */
 .prayers-list {
   display: flex;
