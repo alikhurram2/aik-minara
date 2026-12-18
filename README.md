@@ -110,3 +110,23 @@ const MASJID_CONFIG = {
 You can host this website for free with zero maintenance on:
 - **GitHub Pages**: Push this folder to a GitHub repository, go to Settings $\rightarrow$ Pages, and enable GitHub Pages.
 - **Cloudflare Pages / Vercel / Netlify**: Drag-and-drop the folder or link your repository for instant global hosting.
+
+## Admin dashboard
+
+The dashboard requires the Node.js server (Node 22.13 or newer). Start it locally with a password of at least 12 characters:
+
+```sh
+read -s 'ADMIN_PASSWORD?Admin password: '
+export ADMIN_PASSWORD
+npm start
+```
+
+Open `http://localhost:3000/admin`, sign in, and update the Friday announcement or upload an MP3 recording. Published changes appear on the public website immediately when visitors load the page. Visitor statistics count unique browsers using a first-party cookie, starting when the server goes live. The original recordings remain in the archive.
+
+### Vercel deployment
+
+The GitHub-connected Vercel project automatically builds the static website and the admin API. In the Vercel project dashboard, create and connect a **private Vercel Blob store** for production, and add a secret `ADMIN_PASSWORD` environment variable (at least 12 characters). The SDK uses the connected store credentials (`BLOB_READ_WRITE_TOKEN`, or the OIDC store configuration). Optionally set `ADMIN_SESSION_SECRET` to a separate random secret. Redeploy once those settings are present. The public site can load its existing content before admin storage is configured. The admin dashboard requires storage and the password.
+
+### Other Node hosting
+
+For other public hosting, run `npm start` on a Node-compatible host with HTTPS, set `NODE_ENV=production`, `ADMIN_PASSWORD`, and `DATA_DIR` to a persistent writable directory. The database and uploaded audio are stored in that directory. Back it up regularly. The host must allow requests up to 100 MB and enough time for audio uploads. The app uses `PORT` provided by the host and defaults to 3000 locally. Static-only hosting such as GitHub Pages cannot run the admin API.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Aik Minara Masjid</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand" href="/">
+        <div class="brand-mark" aria-hidden="true">م</div>
+        <div><strong>Aik Minara Masjid</strong><small>Administration</small></div>
+      </a>
+      <div class="header-actions"><a href="/" class="secondary">View website ↗</a><button id="logout" class="secondary" hidden>Sign out</button></div>
+    </header>
+    <section id="login" class="login-card" hidden>
+      <span class="eyebrow">ADMIN ACCESS</span>
+      <h1>Welcome back</h1><p>Enter your password to manage the masjid website.</p>
+      <form id="loginForm">
+        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="primary">Sign in</button>
+        <p class="feedback" id="loginFeedback" role="status"></p>
+      </form>
+    </section>
+    <section id="initial" class="loading" role="status">Loading dashboard…</section>
+    <section id="dashboard" hidden>
+      <div class="intro"><div><span class="eyebrow">WEBSITE MANAGEMENT</span><h1>Dashboard</h1><p>Manage Friday announcements and recorded khutbahs.</p></div><button id="refresh" class="secondary">Refresh statistics</button></div>
+      <section class="stat-grid" aria-label="Visitor statistics">
+        <article class="stat"><span>Visitors today</span><strong id="today">—</strong><small>Pakistan time</small></article>
+        <article class="stat"><span>Last 7 days</span><strong id="week">—</strong><small>Unique browsers</small></article>
+        <article class="stat"><span>Total visitors</span><strong id="total">—</strong><small>Since tracking began</small></article>
+        <article class="stat"><span>Page views</span><strong id="views">—</strong><small>All time</small></article>
+      </section>
+      <section class="card chart-card"><div class="section-heading"><div><h2>Daily visitors</h2><p>Unique browsers per day · past 7 days</p></div></div><div id="chart" class="chart" aria-label="Daily visitor chart"></div></section>
+      <div class="edit-grid">
+        <section class="card">
+          <div class="section-heading"><div><h2>Friday announcement</h2><p>Update the announcement shown on the Khutbah tab.</p></div><span class="badge">Public banner</span></div>
+          <form id="announcementForm">
+            <label for="date">Friday date</label><input id="date" name="date" type="date" required>
+            <label for="speaker">Speaker (English)</label><input id="speaker" name="speaker" maxlength="150" required>
+            <label for="speakerUrdu">Speaker (Urdu)</label><input id="speakerUrdu" name="speakerUrdu" dir="rtl" lang="ur" maxlength="150" required>
+            <div class="field-row"><div><label for="khutbahTime">Khutbah time</label><input id="khutbahTime" name="khutbahTime" type="time" required></div><div><label for="jamaatTime">Jama'at time</label><input id="jamaatTime" name="jamaatTime" type="time" required></div></div>
+            <div id="preview" class="preview"><span id="previewDate"></span><div lang="ur" dir="rtl" id="previewUrdu"></div><strong id="previewSpeaker"></strong><small id="previewTimes"></small></div>
+            <button type="submit" class="primary">Publish announcement</button><p class="feedback" id="announcementFeedback" role="status"></p>
+          </form>
+        </section>
+        <section class="card">
+          <div class="section-heading"><div><h2>Upload khutbah</h2><p>Add last week's recording to the public archive.</p></div><span class="badge">MP3</span></div>
+          <form id="uploadForm">
+            <label for="recordDate">Recording date</label><input id="recordDate" name="date" type="date" required>
+            <label for="recordSpeaker">Speaker name</label><input id="recordSpeaker" name="speaker" maxlength="150" required>
+            <div class="field-row"><div><label for="recordTitle">Title (optional)</label><input id="recordTitle" name="title" placeholder="Jumu'ah Khutbah" maxlength="100"></div><div><label for="recordDuration">Duration (optional)</label><input id="recordDuration" name="duration" placeholder="32:00" pattern="[0-9]{1,3}:[0-5][0-9]"></div></div>
+            <label for="audio">Audio file</label><div class="drop"><input id="audio" type="file" accept=".mp3,audio/mpeg" required><small>MP3 · up to 100 MB</small></div>
+            <progress id="uploadProgress" max="100" value="0" hidden></progress>
+            <button type="submit" class="primary">Upload & publish</button><p class="feedback" id="uploadFeedback" role="status"></p>
+          </form>
+        </section>
+      </div>
+      <section class="card archive-card"><div class="section-heading"><div><h2>Recording archive</h2><p>Published khutbahs on the website.</p></div><span id="recordCount" class="badge"></span></div><div id="archive" class="archive"></div></section>
+    </section>
+  </main>
+  <script src="/khutbah.js"></script>
+  <script src="/admin/app.js"></script>
+</body>
+</html>

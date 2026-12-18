@@ -73,7 +73,7 @@
             <span class="announcement-pulse"></span>
             Friday Khutbah • جمعة المباركة
           </span>
-          <span class="announcement-date-text">Friday, 11 Dec 2026</span>
+          <span class="announcement-date-text" id="announcementDate">Friday, 11 Dec 2026</span>
         </div>
 
         <div class="announcement-hero-text">
@@ -84,22 +84,22 @@
         <div class="speaker-spotlight">
           <div class="speaker-tag">الشيخ • Special Speaker</div>
           <div class="speaker-name-urdu">
-            ڈاکٹر فراز الحق <span class="speaker-dua">حفظہ اللہ</span>
+            <span id="announcementSpeakerUrdu">ڈاکٹر فراز الحق</span> <span class="speaker-dua">حفظہ اللہ</span>
           </div>
-          <div class="speaker-name-en">Shaykh Dr. Faraz ul Haq</div>
+          <div class="speaker-name-en" id="announcementSpeaker">Shaykh Dr. Faraz ul Haq</div>
         </div>
 
         <div class="announcement-times-row">
           <div class="time-card">
             <span class="time-card-title"><span class="urdu-title">خطبہ</span> Khutbah</span>
             <div class="time-card-val">
-              12:40 <span class="time-period">PM</span>
+              <span id="announcementKhutbahTime">12:40</span> <span class="time-period" id="announcementKhutbahPeriod">PM</span>
             </div>
           </div>
           <div class="time-card highlight-card">
             <span class="time-card-title"><span class="urdu-title">جماعت</span> Jama'at</span>
             <div class="time-card-val">
-              1:15 <span class="time-period">PM</span>
+              <span id="announcementJamaatTime">1:15</span> <span class="time-period" id="announcementJamaatPeriod">PM</span>
             </div>
           </div>
         </div>
@@ -140,6 +140,7 @@
   <script src="daily-wisdom.js"></script>
   <script src="khutbah.js"></script>
   <script src="khutbah-ui.js"></script>
+  <script src="site-content.js"></script>
   <script src="tabs.js"></script>
 </body>
 </html>

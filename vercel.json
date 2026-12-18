@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/api/admin/:action(dashboard|announcement|upload-url|recordings)",
+      "destination": "/api/masjid?action=:action"
+    },
+    {
+      "source": "/api/:action(content|visit|login|logout|audio)",
+      "destination": "/api/masjid?action=:action"
+    }
+  ]
+}

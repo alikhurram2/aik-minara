@@ -1,0 +1,15 @@
+{
+  "name": "aik-minara-masjid",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}
