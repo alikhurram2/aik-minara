@@ -9,7 +9,8 @@ const defaultContent = () => ({ announcement: defaultAnnouncement, recordings: [
 const emptyStats = () => ({ visitors: {}, days: {}, views: 0 });
 const contentPath = 'masjid/content.json';
 const audioPrefix = 'masjid/audio/';
-const configured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN));
+// The Blob SDK obtains the OIDC token from Vercel's request context at runtime.
+const configured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 function error(message, status = 400) { return Object.assign(new Error(message), { status }); }
 function json(res, status, value) {
